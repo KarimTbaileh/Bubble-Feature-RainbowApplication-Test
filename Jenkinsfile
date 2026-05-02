@@ -22,25 +22,21 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo '📦 Installing npm dependencies...'
-                sh 'npm ci'
+                bat 'npm ci'
             }
         }
 
         stage('Install Playwright Browsers') {
             steps {
                 echo '🌐 Installing Playwright browsers...'
-                sh 'npx playwright install --with-deps chromium'
+                bat 'npx playwright install --with-deps chromium'
             }
         }
 
         stage('Run Playwright Tests') {
             steps {
                 echo '🧪 Running Playwright tests...'
-                sh '''
-                    npx playwright test \
-                        --reporter=html,line \
-                        --output=test-results
-                '''
+                bat 'npx playwright test --reporter=html,line'
             }
         }
     }
@@ -49,7 +45,7 @@ pipeline {
         always {
             echo '📊 Publishing HTML Report...'
             publishHTML(target: [
-                allowMissing         : false,
+                allowMissing         : true,
                 alwaysLinkToLastBuild: true,
                 keepAll              : true,
                 reportDir            : 'playwright-report',
