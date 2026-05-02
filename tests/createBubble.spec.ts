@@ -69,6 +69,7 @@ test.describe('Create Bubble', () => {
 
         // التحقق أن زر Next معطل
         await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
+        console.log('✅ Correctly handled short bubble name with error message and disabled Next button');
     });
     
 
