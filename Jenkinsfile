@@ -36,7 +36,7 @@ pipeline {
         stage('Run Playwright Tests') {
             steps {
                 echo '🧪 Running Playwright tests...'
-                bat 'npx playwright test --reporter=html,line'
+                bat 'npx playwright test --project=chromium --reporter=html,line'
             }
         }
     }

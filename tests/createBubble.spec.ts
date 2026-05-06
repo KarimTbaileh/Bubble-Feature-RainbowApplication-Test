@@ -10,7 +10,7 @@ test.describe('Create Bubble', () => {
     const bubbleName = `Test Bubble ${Date.now()}`;
 
     test.beforeEach(async ({ page }) => {
-        test.setTimeout(120000);     // 120 ثانية مؤقتاً للـ login
+        test.setTimeout(120000);    
 
         loginPage = new LoginPage(page);
 
@@ -42,8 +42,7 @@ test.describe('Create Bubble', () => {
 
     await expect(page).toHaveURL(/.*\/main\/conversation/);
 
-    // ====================== التحقق من وجود الـ Bubble في All Bubbles page ======================
-    // ✏️ تعديل: بدل التحقق من Recent conversations، ننتقل لـ All Bubbles page ونتحقق هناك
+   
     console.log('🚀 Navigating to All Bubbles page to verify creation...');
     const collaborateBtn = page.getByRole('button', { name: 'Collaborate with bubbles' });
     await expect(collaborateBtn).toBeVisible({ timeout: 15000 });
@@ -64,10 +63,8 @@ test.describe('Create Bubble', () => {
 
         await page.getByRole('textbox', { name: 'Bubble name' }).fill('ab');
 
-        // التحقق من ظهور رسالة الخطأ
         await expect(page.getByText('Bubble name must be at least')).toBeVisible({ timeout: 10000 });
 
-        // التحقق أن زر Next معطل
         await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
         console.log('✅ Correctly handled short bubble name with error message and disabled Next button');
     });
